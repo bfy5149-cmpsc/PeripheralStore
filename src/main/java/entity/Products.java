@@ -1,14 +1,14 @@
 package entity;
 
-public class Product {
+public class Products {
     private int ID;
     private String name;
     private String description;
     private String color;
-    private double size;
+    private String size;
     private double price;
 
-    public Product(int ID, String name, String description, String color, double size, double price) {
+    public Products(int ID, String name, String description, String color, String size, double price) {
         this.ID = ID;
         this.name = name;
         this.description = description;
@@ -17,7 +17,7 @@ public class Product {
         this.price = price;
     }
     
-    public Product(int ID, String name, String color, double size, double price) {
+    public Products(int ID, String name, String color, String size, double price) {
         this.ID = ID;
         this.name = name;
         this.color = color;
@@ -41,13 +41,27 @@ public class Product {
         return color;
     }
 
-    public double getSize() {
+    public String getSize() {
         return size;
     }
 
     public double getPrice() {
         return price;
     }
+
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
 
     @Override
     public String toString() {
