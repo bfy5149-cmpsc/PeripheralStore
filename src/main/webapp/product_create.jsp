@@ -14,11 +14,70 @@
           rel="stylesheet">
 </head>
 
-<body class="bg-body-tertiary">
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
 
-    <main class="container py-5">
+    <%-- Navigation Bar --%>
 
-        <h1 class="fw-bold mb-4">Create Product</h1>
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+
+        <div class="container py-2">
+
+            <a class="navbar-brand fw-bold"
+               href="${pageContext.request.contextPath}/index.jsp">
+                PeripheralStore
+            </a>
+
+            <div class="d-flex align-items-center flex-wrap gap-3">
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/index.jsp">
+                    Home
+                </a>
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/shop">
+                    Browse Products
+                </a>
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/products">
+                    Product Management
+                </a>
+
+                <form action="${pageContext.request.contextPath}/logout"
+                      method="post" class="m-0">
+
+                    <button class="btn btn-outline-light btn-sm"
+                            type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <%-- Main Content --%>
+
+    <main class="container py-5 flex-grow-1">
+
+        <header class="mb-4">
+
+            <p class="text-primary fw-bold small text-uppercase">
+                Store Management
+            </p>
+
+            <h1 class="fw-bold">Create Product</h1>
+
+            <p class="text-secondary">
+                Add a new keyboard, mouse or other peripheral to the catalog.
+            </p>
+
+        </header>
 
         <div class="card border-0 shadow-sm">
 
@@ -30,9 +89,11 @@
 
                     <input type="hidden" name="action" value="create">
 
+
                     <%-- Name --%>
 
                     <div class="col-md-6">
+
                         <label class="form-label" for="name">Name</label>
 
                         <input class="form-control"
@@ -41,22 +102,30 @@
                                type="text"
                                maxlength="100"
                                required>
+
                     </div>
+
 
                     <%-- Description --%>
 
                     <div class="col-md-6">
-                        <label class="form-label" for="description">Description</label>
+
+                        <label class="form-label" for="description">
+                            Description
+                        </label>
 
                         <textarea class="form-control"
                                   id="description"
                                   name="description"
                                   maxlength="500"></textarea>
+
                     </div>
+
 
                     <%-- Color --%>
 
                     <div class="col-md-6">
+
                         <label class="form-label" for="color">Color</label>
 
                         <input class="form-control"
@@ -65,11 +134,14 @@
                                type="text"
                                maxlength="50"
                                required>
+
                     </div>
+
 
                     <%-- Size --%>
 
                     <div class="col-md-6">
+
                         <label class="form-label" for="size">Size</label>
 
                         <input class="form-control"
@@ -79,11 +151,14 @@
                                maxlength="30"
                                placeholder="75%, TKL, Medium..."
                                required>
+
                     </div>
+
 
                     <%-- Price --%>
 
                     <div class="col-md-6">
+
                         <label class="form-label" for="price">Price</label>
 
                         <input class="form-control"
@@ -94,7 +169,9 @@
                                max="99999999"
                                step="0.01"
                                required>
+
                     </div>
+
 
                     <%-- Buttons --%>
 
@@ -118,6 +195,13 @@
         </div>
 
     </main>
+
+
+    <%-- Footer --%>
+
+    <footer class="border-top bg-white py-3 text-center text-secondary small">
+        PeripheralStore &middot; Java Web Application
+    </footer>
 
 </body>
 

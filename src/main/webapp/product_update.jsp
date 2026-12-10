@@ -14,11 +14,71 @@
           rel="stylesheet">
 </head>
 
-<body class="bg-body-tertiary">
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
 
-    <main class="container py-5">
+    <%-- Navigation Bar --%>
 
-        <h1 class="fw-bold mb-4">Update Product</h1>
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+
+        <div class="container py-2">
+
+            <a class="navbar-brand fw-bold"
+               href="${pageContext.request.contextPath}/index.jsp">
+                PeripheralStore
+            </a>
+
+            <div class="d-flex align-items-center flex-wrap gap-3">
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/index.jsp">
+                    Home
+                </a>
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/shop">
+                    Browse Products
+                </a>
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/products">
+                    Product Management
+                </a>
+
+                <form action="${pageContext.request.contextPath}/logout"
+                      method="post" class="m-0">
+
+                    <button class="btn btn-outline-light btn-sm"
+                            type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <%-- Main Content --%>
+
+    <main class="container py-5 flex-grow-1">
+
+        <header class="mb-4">
+
+            <p class="text-primary fw-bold small text-uppercase">
+                Store Management
+            </p>
+
+            <h1 class="fw-bold">Update Product</h1>
+
+            <p class="text-secondary">
+                Enter the product ID and its updated information.
+            </p>
+
+        </header>
+
 
         <div class="card border-0 shadow-sm">
 
@@ -30,10 +90,14 @@
 
                     <input type="hidden" name="action" value="update">
 
+
                     <%-- Product ID --%>
 
                     <div class="col-12">
-                        <label class="form-label" for="id">Product ID</label>
+
+                        <label class="form-label" for="id">
+                            Product ID
+                        </label>
 
                         <input class="form-control"
                                id="id"
@@ -42,12 +106,17 @@
                                min="1"
                                step="1"
                                required>
+
                     </div>
+
 
                     <%-- Name --%>
 
                     <div class="col-md-6">
-                        <label class="form-label" for="name">New Name</label>
+
+                        <label class="form-label" for="name">
+                            New Name
+                        </label>
 
                         <input class="form-control"
                                id="name"
@@ -55,23 +124,33 @@
                                type="text"
                                maxlength="100"
                                required>
+
                     </div>
+
 
                     <%-- Description --%>
 
                     <div class="col-md-6">
-                        <label class="form-label" for="description">New Description</label>
+
+                        <label class="form-label" for="description">
+                            New Description
+                        </label>
 
                         <textarea class="form-control"
                                   id="description"
                                   name="description"
                                   maxlength="500"></textarea>
+
                     </div>
+
 
                     <%-- Color --%>
 
                     <div class="col-md-6">
-                        <label class="form-label" for="color">New Color</label>
+
+                        <label class="form-label" for="color">
+                            New Color
+                        </label>
 
                         <input class="form-control"
                                id="color"
@@ -79,12 +158,17 @@
                                type="text"
                                maxlength="50"
                                required>
+
                     </div>
+
 
                     <%-- Size --%>
 
                     <div class="col-md-6">
-                        <label class="form-label" for="size">New Size</label>
+
+                        <label class="form-label" for="size">
+                            New Size
+                        </label>
 
                         <input class="form-control"
                                id="size"
@@ -92,12 +176,17 @@
                                type="text"
                                maxlength="30"
                                required>
+
                     </div>
+
 
                     <%-- Price --%>
 
                     <div class="col-md-6">
-                        <label class="form-label" for="price">New Price</label>
+
+                        <label class="form-label" for="price">
+                            New Price
+                        </label>
 
                         <input class="form-control"
                                id="price"
@@ -107,7 +196,9 @@
                                max="99999999"
                                step="0.01"
                                required>
+
                     </div>
+
 
                     <%-- Buttons --%>
 
@@ -131,6 +222,13 @@
         </div>
 
     </main>
+
+
+    <%-- Footer --%>
+
+    <footer class="border-top bg-white py-3 text-center text-secondary small">
+        PeripheralStore &middot; Java Web Application
+    </footer>
 
 </body>
 

@@ -35,8 +35,8 @@
                 </a>
 
                 <a class="text-white text-decoration-none"
-                   href="${pageContext.request.contextPath}/sneaker.jsp">
-                    Order
+                   href="${pageContext.request.contextPath}/shop">
+                    Browse Products
                 </a>
 
                 <form action="${pageContext.request.contextPath}/logout"

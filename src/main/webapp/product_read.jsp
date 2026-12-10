@@ -15,11 +15,71 @@
           rel="stylesheet">
 </head>
 
-<body class="bg-body-tertiary">
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
 
-    <main class="container py-5">
+    <%-- Navigation Bar --%>
 
-        <h1 class="fw-bold mb-4">Product List</h1>
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+
+        <div class="container py-2">
+
+            <a class="navbar-brand fw-bold"
+               href="${pageContext.request.contextPath}/index.jsp">
+                PeripheralStore
+            </a>
+
+            <div class="d-flex align-items-center flex-wrap gap-3">
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/index.jsp">
+                    Home
+                </a>
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/shop">
+                    Browse Products
+                </a>
+
+                <a class="text-white text-decoration-none"
+                   href="${pageContext.request.contextPath}/products">
+                    Product Management
+                </a>
+
+                <form action="${pageContext.request.contextPath}/logout"
+                      method="post" class="m-0">
+
+                    <button class="btn btn-outline-light btn-sm"
+                            type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <%-- Main Content --%>
+
+    <main class="container py-5 flex-grow-1">
+
+        <header class="mb-4">
+
+            <p class="text-primary fw-bold small text-uppercase">
+                Store Management
+            </p>
+
+            <h1 class="fw-bold">Product List</h1>
+
+            <p class="text-secondary">
+                View all product records currently stored in the database.
+            </p>
+
+        </header>
+
 
         <div class="card border-0 shadow-sm">
 
@@ -44,26 +104,52 @@
 
                         <tbody>
 
+                            <%-- Product Records --%>
+
                             <c:forEach var="prod" items="${products}">
 
                                 <tr>
-                                    <td><c:out value="${prod.ID}"/></td>
-                                    <td><c:out value="${prod.name}"/></td>
-                                    <td><c:out value="${prod.description}"/></td>
-                                    <td><c:out value="${prod.color}"/></td>
-                                    <td><c:out value="${prod.size}"/></td>
-                                    <td>$<c:out value="${prod.price}"/></td>
+
+                                    <td>
+                                        <c:out value="${prod.ID}"/>
+                                    </td>
+
+                                    <td>
+                                        <c:out value="${prod.name}"/>
+                                    </td>
+
+                                    <td>
+                                        <c:out value="${prod.description}"/>
+                                    </td>
+
+                                    <td>
+                                        <c:out value="${prod.color}"/>
+                                    </td>
+
+                                    <td>
+                                        <c:out value="${prod.size}"/>
+                                    </td>
+
+                                    <td>
+                                        $<c:out value="${prod.price}"/>
+                                    </td>
+
                                 </tr>
 
                             </c:forEach>
 
+
+                            <%-- Empty Product List --%>
+
                             <c:if test="${empty products}">
 
                                 <tr>
+
                                     <td colspan="6"
                                         class="text-center text-secondary py-4">
                                         No records to display.
                                     </td>
+
                                 </tr>
 
                             </c:if>
@@ -73,6 +159,9 @@
                     </table>
 
                 </div>
+
+
+                <%-- Refresh Button --%>
 
                 <form action="${pageContext.request.contextPath}/products"
                       method="post"
@@ -86,6 +175,9 @@
 
                 </form>
 
+
+                <%-- Back Button --%>
+
                 <a class="btn btn-secondary"
                    href="${pageContext.request.contextPath}/products">
                     Back
@@ -96,6 +188,13 @@
         </div>
 
     </main>
+
+
+    <%-- Footer --%>
+
+    <footer class="border-top bg-white py-3 text-center text-secondary small">
+        PeripheralStore &middot; Java Web Application
+    </footer>
 
 </body>
 
